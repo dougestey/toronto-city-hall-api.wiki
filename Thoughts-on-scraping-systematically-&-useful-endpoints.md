@@ -1,25 +1,39 @@
 To get the status of meetings, we can possibly scrape this endpoints for X many days in the past and future, to find out in more real-time when new agendas are published for future meetings, and minutes/votes published for past:
 
-http://app.toronto.ca/tmmis/meetingCalendarView.do?function=calendarCellView&date=3&month=11&year=2015
+> `CalendarDay`
+>
+> http://app.toronto.ca/tmmis/meetingCalendarView.do?function=calendarCellView&date=3&month=11&year=2015
 
 If we don't want to blindly scrape dates, I suppose we could hit here, but it's much less clean:
-http://app.toronto.ca/tmmis/meetingCalendarView.do?function=meetingCalendarView&view=List&selectedMonth=10&selectedYear=2015
+
+> `CalendarMonth List`
+>
+> http://app.toronto.ca/tmmis/meetingCalendarView.do?function=meetingCalendarView&view=List&selectedMonth=10&selectedYear=2015
 
 Note that the month starts at zero (ie. December is 11) :/
 
 From there, we can get the meeting ID (ie. PW1.2) for each meeting, and feed it into one of these urls for the simplest page of a full agenda:
 
-http://app.toronto.ca/tmmis/viewAgendaItemList.do?function=getAgendaItems&meetingId=9707
-http://app.toronto.ca/tmmis/viewAgendaItemList.do?function=getAgendaItems&print=Y&meetingId=9707
+> `AgendaItemSummary List`
+> http://app.toronto.ca/tmmis/viewAgendaItemList.do?function=getAgendaItems&meetingId=9707
+
+> `AgendaItemSummary List (Print)`
+> http://app.toronto.ca/tmmis/viewAgendaItemList.do?function=getAgendaItems&print=Y&meetingId=9707
 
 We might be able to get global metadata for the event (ie. not specific to any one item) from these endpoints:
-http://app.toronto.ca/tmmis/viewPublishedReport.do?function=getAgendaReport&meetingId=10172
-http://app.toronto.ca/tmmis/viewPublishedReport.do?function=getCouncilAgendaReport&meetingId=7907
+
+> `FullAgenda`
+> http://app.toronto.ca/tmmis/viewPublishedReport.do?function=getAgendaReport&meetingId=10172
+
+> `FullAgenda (Council)`
+> http://app.toronto.ca/tmmis/viewPublishedReport.do?function=getCouncilAgendaReport&meetingId=7907
 
 (Note that council agendas seem to have their out type, but it might just be the header.)
 
 Then from there, we can just scrape the whole agenda item page:
-http://app.toronto.ca/tmmis/viewAgendaItemHistory.do?item=2015.PW3.6
+
+> AgendaItem
+> http://app.toronto.ca/tmmis/viewAgendaItemHistory.do?item=2015.PW3.6
 
 ## Random notes
 
