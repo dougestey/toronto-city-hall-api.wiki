@@ -44,6 +44,25 @@ Then from there, we can just scrape the whole agenda item page:
 
 * Search filter dropdowns can probably give us an idea of all the possible values for certain fields, so we can explictly map them all the OCD standard-ish values.
 
+* On the committee page, which we may or may not want to use, there is actually member info visible:
+
+  > `Committee`
+  >
+  > http://app.toronto.ca/tmmis/decisionBodyProfile.do?function=doPrepare&decisionBodyId=1205
+
+  Scraping without JS though, the contact info, meeting data, and members are not accessible. In fact, only the meeting dates are easy to grab, from these lines:
+
+        September 10, 2015 - 2:00 PM - Meeting 5 - Complete
+
+  Having said that, there is an endpoint to get members of committees:
+
+  > `CommitteeMembers`
+  >
+  > http://app.toronto.ca/tmmis/decisionBodyProfile.do?function=doGetMembers&decisionBodyId=1205
+
+  But unfortunately, it seems that sometimes this url works via committee (with `decisionBodyId`) and sometimes by meeting (with `meetingId`). Not quite sure how it determines this. But on some `Committee` pages, the committee composition and positions (ie. Chair) will change and update depending on which event is selected. So it's somehow relevant, and not just a quirk.
+
+
 ## Outstanding questions:
 
 * Agenda items seem to get used across multiple events. For instance, subcommittees vote to send agenda items to execute committee. Not sure how that will mesh with the OCD standard, so we'll need to investigate whether we'll have to create dups.
