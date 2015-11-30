@@ -15,17 +15,21 @@ Note that the month starts at zero (ie. December is 11) :/
 From there, we can get the meeting ID (ie. PW1.2) for each meeting, and feed it into one of these urls for the simplest page of a full agenda:
 
 > `AgendaItemSummary List`
+>
 > http://app.toronto.ca/tmmis/viewAgendaItemList.do?function=getAgendaItems&meetingId=9707
 
 > `AgendaItemSummary List (Print)`
+>
 > http://app.toronto.ca/tmmis/viewAgendaItemList.do?function=getAgendaItems&print=Y&meetingId=9707
 
 We might be able to get global metadata for the event (ie. not specific to any one item) from these endpoints:
 
 > `FullAgenda`
+>
 > http://app.toronto.ca/tmmis/viewPublishedReport.do?function=getAgendaReport&meetingId=10172
 
 > `FullAgenda (Council)`
+>
 > http://app.toronto.ca/tmmis/viewPublishedReport.do?function=getCouncilAgendaReport&meetingId=7907
 
 (Note that council agendas seem to have their out type, but it might just be the header.)
@@ -33,6 +37,7 @@ We might be able to get global metadata for the event (ie. not specific to any o
 Then from there, we can just scrape the whole agenda item page:
 
 > AgendaItem
+>
 > http://app.toronto.ca/tmmis/viewAgendaItemHistory.do?item=2015.PW3.6
 
 ## Random notes
