@@ -1,0 +1,46 @@
+To get the status of meetings, we can possibly scrape this endpoints for X many days in the past and future, to find out in more real-time when new agendas are published for future meetings, and minutes/votes published for past:
+
+http://app.toronto.ca/tmmis/meetingCalendarView.do?function=calendarCellView&date=3&month=11&year=2015
+
+If we don't want to blindly scrape dates, I suppose we could hit here, but it's much less clean:
+http://app.toronto.ca/tmmis/meetingCalendarView.do?function=meetingCalendarView&view=List&selectedMonth=10&selectedYear=2015
+
+Note that the month starts at zero (ie. December is 11) :/
+
+From there, we can get the meeting ID (ie. PW1.2) for each meeting, and feed it into one of these urls for the simplest page of a full agenda:
+
+http://app.toronto.ca/tmmis/viewAgendaItemList.do?function=getAgendaItems&meetingId=9707
+http://app.toronto.ca/tmmis/viewAgendaItemList.do?function=getAgendaItems&print=Y&meetingId=9707
+
+We might be able to get global metadata for the event (ie. not specific to any one item) from these endpoints:
+http://app.toronto.ca/tmmis/viewPublishedReport.do?function=getAgendaReport&meetingId=10172
+http://app.toronto.ca/tmmis/viewPublishedReport.do?function=getCouncilAgendaReport&meetingId=7907
+
+(Note that council agendas seem to have their out type, but it might just be the header.)
+
+Then from there, we can just scrape the whole agenda item page:
+http://app.toronto.ca/tmmis/viewAgendaItemHistory.do?item=2015.PW3.6
+
+## Random notes
+
+* Search filter dropdowns can probably give us an idea of all the possible values for certain fields, so we can explictly map them all the OCD standard-ish values.
+
+## Outstanding questions:
+
+* Agenda items seem to get used across multiple events. For instance, subcommittees vote to send agenda items to execute committee. Not sure how that will mesh with the OCD standard, so we'll need to investigate whether we'll have to create dups.
+
+## Order of Operations
+
+* Scraping all the committees ("organizations" in OCD parlance) seems to be first priority. In Toronto, they seem to exist in two systems (there are some nice json endpoints in the latter):
+  * City Council committee listings
+    * http://app.toronto.ca/tmmis/decisionBodyList.do?function=prepareDisplayDBList
+    * http://app.toronto.ca/tmmis/findAgendaItem.do?function=doPrepare (dropdown filter might be helpful)
+    * These seem to be anything that a council member participates in. (Some have participants who are public citizens, but all seem to have at least some council participation.)
+  * Agencies, Committees & Corporations listings:
+    * https://secure.toronto.ca/pa/agencies.do
+    * https://secure.toronto.ca/pa/search/agencies.do
+    * Seems to be some duplication of committees with the city system. Different internal IDs are used, so I suspect its a different system. This one seems to only have committees that citizens participate in. Helpfully, they expose data on exact start and end dates of the appointments (great for building OCD "membership" objects).
+    * Oddly, its seems some committees have differing names between systems (ie. the zoo-related committee).
+      * http://app.toronto.ca/tmmis/decisionBodyProfile.do?function=doPrepare&decisionBodyId=1205
+      * https://secure.toronto.ca/pa/decisionBody/23.do
+      * https://secure.toronto.ca/pa/search/appointments.do (search "zoo" with start date of today for current membership, which matches the city council committee site)
