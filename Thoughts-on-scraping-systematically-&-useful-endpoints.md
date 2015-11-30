@@ -60,7 +60,7 @@ Then from there, we can just scrape the whole agenda item page:
   >
   > http://app.toronto.ca/tmmis/decisionBodyProfile.do?function=doGetMembers&decisionBodyId=1205
 
-  But unfortunately, it seems that sometimes this url works via committee (with `decisionBodyId`) and sometimes by meeting (with `meetingId`). Not quite sure how it determines this. But on some `Committee` pages, the committee composition and positions (ie. Chair) will change and update depending on which event is selected. So it's somehow relevant, and not just a quirk.
+  This seems to work via committee for current session, but archived sessions instead offer this endpoint by `meetingId` instead of `decisionBodyId`, which is a little odd.
 
 
 ## Outstanding questions:
