@@ -34,7 +34,7 @@ We might be able to get global metadata for the event (ie. not specific to any o
 
 (Note that council agendas seem to have their out type, but it might just be the header.)
 
-Then from there, we can just scrape the whole agenda item page:
+Then from there, ~~we can just scrape the whole agenda item page~~ (EDIT: See random note below about agenda items being dynamic based on amended text. We should scrape directly from published agenda for unaltering text):
 
 > AgendaItem
 >
