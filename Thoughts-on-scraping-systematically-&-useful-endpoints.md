@@ -68,6 +68,8 @@ Then from there, we can just scrape the whole agenda item page:
 >
 > http://app.toronto.ca/tmmis/getAdminReport.do?function=prepareMeetingScheduleReport
 
+* Unfortunately, it seems that direct links to agenda items are dynamic objects that change as the item moves through committees and actions. For instance, amendments catalogued at the bottom, of [this item](http://app.toronto.ca/tmmis/viewAgendaItemHistory.do?item=2015.EX10.11) are also altered in the body text. The original text must be fetched from the previous full agenda of each meeting.
+
 
 ## Outstanding questions:
 
