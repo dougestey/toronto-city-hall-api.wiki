@@ -62,6 +62,12 @@ Then from there, we can just scrape the whole agenda item page:
 
   This seems to work via committee for current session, but archived sessions instead offer this endpoint by `meetingId` instead of `decisionBodyId`, which is a little odd.
 
+* This is the best place for pulling event data. Can pull CSVs. Note that it doesn't update with rescheduled meetings, so the daily calendar will be more accurate on status.
+
+> `Events`
+>
+> http://app.toronto.ca/tmmis/getAdminReport.do?function=prepareMeetingScheduleReport
+
 
 ## Outstanding questions:
 
