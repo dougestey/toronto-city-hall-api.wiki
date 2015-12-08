@@ -62,7 +62,7 @@ Then from there, ~~we can just scrape the whole agenda item page~~ (EDIT: See ra
 
   This seems to work via committee for current session, but archived sessions instead offer this endpoint by `meetingId` instead of `decisionBodyId`, which is a little odd.
 
-  EDIT: Interestingly, the `showLink` parama makes the councillor names into links. It's disabled on past years, as apparently the links might be dead, but just their presence (ie. knowing who is a councillor) will help us immensely.
+  EDIT: Interestingly, the `showLink` parama makes the councillor names into links. It's disabled on past years, as apparently the links might be dead, but even just the presence of dead links will help us immensely (ie. knowing who is a councillor and who is a public citizen).
 
 * This is the best place for pulling event data. Can pull CSVs. Note that it doesn't update with rescheduled meetings, so the daily calendar will be more accurate on status.
 
