@@ -58,9 +58,11 @@ Then from there, ~~we can just scrape the whole agenda item page~~ (EDIT: See ra
 
   > `CommitteeMembers`
   >
-  > http://app.toronto.ca/tmmis/decisionBodyProfile.do?function=doGetMembers&decisionBodyId=1205
+  > http://app.toronto.ca/tmmis/decisionBodyProfile.do?function=doGetMembers&decisionBodyId=1205&showLink=true
 
   This seems to work via committee for current session, but archived sessions instead offer this endpoint by `meetingId` instead of `decisionBodyId`, which is a little odd.
+
+  EDIT: Interestingly, the `showLink` parama makes the councillor names into links. It's disabled on past years, as apparently the links might be dead, but just their presence (ie. knowing who is a councillor) will help us immensely.
 
 * This is the best place for pulling event data. Can pull CSVs. Note that it doesn't update with rescheduled meetings, so the daily calendar will be more accurate on status.
 
